@@ -1,17 +1,17 @@
-START PIPELINE
+pipeline started 
 
-GET list_of_changed_files
+getting list_of_changed_files
 
-IF only CHANGELOG.md changed:
+if only CHANGELOG.md changed:
     EXIT SUCCESS
 
-IF any file under global/ changed:
+if any file under global/ changed:
     SET matrix = [payment-api, user-api]
 ELSE:
     SET matrix = []
-    IF apps/payment-api changed:
+    if apps/payment-api changed:
         ADD payment-api to matrix
-    IF apps/user-api changed:
+    if apps/user-api changed:
         ADD user-api to matrix
 
 FOR EACH app IN matrix (parallel):
@@ -19,4 +19,4 @@ FOR EACH app IN matrix (parallel):
     terraform plan in apps/app
     write output to GitHub Job Summary
 
-END PIPELINE
+end pipeline ........
